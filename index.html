@@ -172,16 +172,42 @@
                 name_list = getShuffledNameList(isSpecialWheel ? special_name_list : normal_name_list);
 
                 theWheel.stopAnimation(false);
-                theWheel.rotationAngle = 0;
-                theWheel.segments = [];
-                theWheel.numSegments = name_list.length;
+                theWheel = new Winwheel({
+                    'outerRadius'     : 220,
+                    'innerRadius'     : 72,
+                    'textFontSize'    : 20,
+                    'textOrientation' : 'vertical',
+                    'textAlignment'   : 'outer',
+                    'numSegments'     : name_list.length,
+                    'segments'        : name_list,
+                    'animation' : {
+                        'type'     : 'spinToStop',
+                        'duration' : 20,
+                        'spins'    : 3,
+                        'callbackFinished' : alertPrize,
+                        'callbackSound'    : playSound,
+                        'soundTrigger'     : 'pin'
+                    },
+                    'pins' : {
+                        'number'     : name_list.length,
+                        'fillStyle'  : 'silver',
+                        'outerRadius': 4,
+                    },
+                    'lineWidth': 2,
+                });
 
-                for (let i = 0; i < name_list.length; i++) {
-                    theWheel.addSegment(name_list[i], i + 1);
-                }
+                theWheel.animation.getRandomForSegment = function() {
+                    return Math.floor(secureRandom() * 360);
+                };
 
-                theWheel.pins.number = name_list.length;
-                theWheel.draw();
+                document.getElementById('pw1').className = "";
+                document.getElementById('pw2').className = "";
+                document.getElementById('pw3').className = "";
+                document.getElementById('spin_button').src = "spin_off.png";
+                document.getElementById('spin_button').className = "";
+
+                wheelPower = 0;
+                wheelSpinning = false;
             }
 
             function toggleWheel()
